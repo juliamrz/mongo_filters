@@ -1,0 +1,41 @@
+extends template.pug
+
+block content
+    h1 Users
+    div(style="margin-bottom:24px;padding:16px;background:#f7f7f7;border-radius:8px;display:flex;flex-wrap:wrap;gap:30px;align-items:center")
+      include components/sort_users
+      include components/select_role_form
+      a(
+        href="/?notes=true"
+        style="display:inline-block;padding:6px 12px;border:1px solid #999;border-radius:6px;text-decoration:none;color:#000;background:#fff;"
+        ) Show users with notes
+      a(
+        href="/"
+        style="display:inline-block;padding:6px 12px;border:1px solid #999;border-radius:6px;text-decoration:none;color:#000;background:#fff;"
+      ) Reset filters
+
+    if users && users.length
+      div(style="display:flex; flex-wrap:wrap; gap:16px;")
+        each user in users
+          article(style="border:1px solid #ccc; padding:12px; width:220px; border-radius:8px")
+            h3(style="margin-top:0")= user.name
+
+            p
+              strong Age:
+              |  #{user.age}
+            p
+              strong Role:
+              |  #{user.role}
+            p
+              strong Active:
+              |  #{user.active}
+            p
+              if user.tags && user.tags.length
+                div(style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;")
+                  each tag in user.tags
+                    a(
+                      href=`/?tag=${tag}`
+                      style="padding:4px 8px;border:1px solid #999;border-radius:6px;font-size:12px;text-decoration:none;color:#000;background:#eee"
+                    )= tag
+    else
+      p Users not found

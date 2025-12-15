@@ -1,0 +1,11 @@
+div(style="margin-bottom:12px;")
+  h3(style="margin:0 0 6px 0; font-size:16px;") Filter by role
+  form(method="GET", action="/")
+    select(name="role")
+      option(value="") -- select role --
+      option(value="user") user
+      option(value="admin") admin
+      option(value="moderator") moderator
+      option(value="guest") guest
+    |
+    button(type="submit") Apply
